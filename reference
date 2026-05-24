@@ -1,0 +1,357 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Download, Plus, Trash2, Layout, FileText, User, Type, 
+  Info, AlignLeft, List, Grid, Image as ImageIcon, 
+  ChevronUp, ChevronDown, Link as LinkIcon 
+} from 'lucide-react';
+
+const App = () => {
+  const [coverType, setCoverType] = useState('full');
+  const [docData, setDocData] = useState({
+    title: 'INFORME DE INFRAESTRUCTURA CLOUD',
+    subtitle: 'Auditoría de Seguridad y Optimización de Recursos',
+    author: 'Jose Vega',
+    date: new Date().toLocaleDateString(),
+    email: 'jose.vega@sistemas.com',
+    sections: [
+      { 
+        id: '1', 
+        type: 'text', 
+        title: 'Resumen Ejecutivo', 
+        content: 'Este informe detalla el estado actual de los servicios desplegados en la región us-east-1, analizando la latencia y los costos operativos del último trimestre.' 
+      },
+      { 
+        id: '2', 
+        type: 'grid', 
+        title: 'Especificaciones del Nodo', 
+        items: [
+          { label: 'CPU', value: '16 Cores vCPU' },
+          { label: 'RAM', value: '64 GB DDR4' },
+          { label: 'SO', value: 'Ubuntu 22.04 LTS' }
+        ] 
+      },
+      { 
+        id: '3', 
+        type: 'list', 
+        title: 'Puntos Críticos Detectados', 
+        items: ['Vulnerabilidad en puerto 22', 'Falta de backup en DB-Prod', 'Logs saturados'] 
+      },
+      {
+        id: '4',
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc48?auto=format&fit=crop&q=80&w=1000',
+        caption: 'Diagrama de Topología de Red - Capa 3',
+        ref: 'Ref: Esquema-2024-V2'
+      }
+    ]
+  });
+
+  // Funciones de gestión de secciones
+  const addSection = (type) => {
+    const newSection = {
+      id: Math.random().toString(36).substr(2, 9),
+      type,
+      title: 'Nueva Sección',
+      ...(type === 'text' && { content: 'Escribe aquí...' }),
+      ...(type === 'grid' && { items: [{ label: 'Etiqueta', value: 'Valor' }] }),
+      ...(type === 'list' && { items: ['Nuevo ítem'] }),
+      ...(type === 'image' && { url: '', caption: '', ref: '' })
+    };
+    setDocData({ ...docData, sections: [...docData.sections, newSection] });
+  };
+
+  const removeSection = (id) => {
+    setDocData({ ...docData, sections: docData.sections.filter(s => s.id !== id) });
+  };
+
+  const updateSection = (id, newData) => {
+    setDocData({
+      ...docData,
+      sections: docData.sections.map(s => s.id === id ? { ...s, ...newData } : s)
+    });
+  };
+
+  const moveSection = (index, direction) => {
+    const newSections = [...docData.sections];
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= newSections.length) return;
+    [newSections[index], newSections[targetIndex]] = [newSections[targetIndex], newSections[index]];
+    setDocData({ ...docData, sections: newSections });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0f111a] text-slate-200 flex flex-col md:flex-row font-sans">
+      {/* SIDEBAR DE CONTROL */}
+      <div className="w-full md:w-[400px] bg-[#161925] p-6 shadow-2xl overflow-y-auto border-r border-violet-900/30 print:hidden scrollbar-hide">
+        <div className="flex items-center gap-3 mb-10">
+          <div className="w-12 h-12 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl flex items-center justify-center shadow-lg shadow-violet-500/20">
+            <FileText size={28} className="text-white" />
+          </div>
+          <div>
+            <h1 className="text-xl font-black tracking-tight text-white">GEN<span className="text-violet-500">DOC</span></h1>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold">Dynamic PDF Architect</p>
+          </div>
+        </div>
+
+        {/* Configuración de Portada */}
+        <section className="space-y-8">
+          <div>
+            <h3 className="text-xs font-black uppercase text-violet-400 mb-4 tracking-widest flex items-center gap-2">
+              <Layout size={14} /> Configuración Base
+            </h3>
+            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-900 rounded-xl mb-4">
+              <button onClick={() => setCoverType('rapid')} className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${coverType === 'rapid' ? 'bg-violet-600 text-white' : 'text-slate-500 hover:text-slate-300'}`}>Rápida</button>
+              <button onClick={() => setCoverType('full')} className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${coverType === 'full' ? 'bg-violet-600 text-white' : 'text-slate-500 hover:text-slate-300'}`}>Completa</button>
+            </div>
+            
+            <div className="space-y-3">
+              <input className="w-full bg-slate-900/50 border border-slate-700/50 rounded-lg p-2 text-sm focus:border-violet-500 outline-none" placeholder="Título Principal" value={docData.title} onChange={(e) => setDocData({...docData, title: e.target.value})} />
+              <input className="w-full bg-slate-900/50 border border-slate-700/50 rounded-lg p-2 text-sm focus:border-violet-500 outline-none" placeholder="Subtítulo" value={docData.subtitle} onChange={(e) => setDocData({...docData, subtitle: e.target.value})} />
+              <div className="flex gap-2">
+                <input className="w-1/2 bg-slate-900/50 border border-slate-700/50 rounded-lg p-2 text-sm outline-none" placeholder="Autor" value={docData.author} onChange={(e) => setDocData({...docData, author: e.target.value})} />
+                <input className="w-1/2 bg-slate-900/50 border border-slate-700/50 rounded-lg p-2 text-sm outline-none" placeholder="Email" value={docData.email} onChange={(e) => setDocData({...docData, email: e.target.value})} />
+              </div>
+            </div>
+          </div>
+
+          {/* Constructor de Secciones */}
+          <div>
+            <h3 className="text-xs font-black uppercase text-violet-400 mb-4 tracking-widest flex items-center gap-2">
+              <Plus size={14} /> Añadir Contenido
+            </h3>
+            <div className="grid grid-cols-4 gap-2">
+              <button onClick={() => addSection('text')} title="Texto" className="p-3 bg-slate-800 rounded-xl hover:bg-violet-900/40 transition-all flex flex-col items-center gap-1 border border-slate-700/50 text-violet-300"><AlignLeft size={18}/><span className="text-[8px] font-bold uppercase">Texto</span></button>
+              <button onClick={() => addSection('grid')} title="Cuadros" className="p-3 bg-slate-800 rounded-xl hover:bg-violet-900/40 transition-all flex flex-col items-center gap-1 border border-slate-700/50 text-violet-300"><Grid size={18}/><span className="text-[8px] font-bold uppercase">Grid</span></button>
+              <button onClick={() => addSection('list')} title="Lista" className="p-3 bg-slate-800 rounded-xl hover:bg-violet-900/40 transition-all flex flex-col items-center gap-1 border border-slate-700/50 text-violet-300"><List size={18}/><span className="text-[8px] font-bold uppercase">Lista</span></button>
+              <button onClick={() => addSection('image')} title="Imagen" className="p-3 bg-slate-800 rounded-xl hover:bg-violet-900/40 transition-all flex flex-col items-center gap-1 border border-slate-700/50 text-violet-300"><ImageIcon size={18}/><span className="text-[8px] font-bold uppercase">Imagen</span></button>
+            </div>
+          </div>
+
+          {/* Lista de Secciones Editables */}
+          <div className="space-y-4">
+            <h3 className="text-xs font-black uppercase text-violet-400 mb-2 tracking-widest">Estructura del Documento</h3>
+            {docData.sections.map((section, idx) => (
+              <div key={section.id} className="bg-slate-900/80 rounded-xl border border-slate-700/50 p-4 relative group">
+                <div className="flex items-center justify-between mb-3">
+                   <div className="flex items-center gap-2">
+                      <span className="w-5 h-5 bg-violet-500/20 text-violet-400 rounded-full flex items-center justify-center text-[10px] font-bold">{idx + 1}</span>
+                      <input 
+                        className="bg-transparent text-xs font-black uppercase text-white outline-none w-32" 
+                        value={section.title} 
+                        onChange={(e) => updateSection(section.id, { title: e.target.value })}
+                      />
+                   </div>
+                   <div className="flex items-center gap-1">
+                      <button onClick={() => moveSection(idx, -1)} className="p-1 hover:text-violet-400"><ChevronUp size={14}/></button>
+                      <button onClick={() => moveSection(idx, 1)} className="p-1 hover:text-violet-400"><ChevronDown size={14}/></button>
+                      <button onClick={() => removeSection(section.id)} className="p-1 hover:text-red-400 ml-1"><Trash2 size={14}/></button>
+                   </div>
+                </div>
+
+                {/* Editores por tipo */}
+                {section.type === 'text' && (
+                  <textarea 
+                    className="w-full bg-slate-800 border-none rounded-lg p-2 text-xs text-slate-400 h-20 outline-none focus:ring-1 focus:ring-violet-500"
+                    value={section.content}
+                    onChange={(e) => updateSection(section.id, { content: e.target.value })}
+                  />
+                )}
+
+                {section.type === 'grid' && (
+                  <div className="space-y-2">
+                    {section.items.map((item, i) => (
+                      <div key={i} className="flex gap-1">
+                        <input className="w-1/3 bg-slate-800 p-1 text-[10px] rounded" value={item.label} onChange={(e) => {
+                          const newItems = [...section.items]; newItems[i].label = e.target.value; updateSection(section.id, { items: newItems });
+                        }} />
+                        <input className="w-2/3 bg-slate-800 p-1 text-[10px] rounded text-violet-300" value={item.value} onChange={(e) => {
+                          const newItems = [...section.items]; newItems[i].value = e.target.value; updateSection(section.id, { items: newItems });
+                        }} />
+                      </div>
+                    ))}
+                    <button className="text-[9px] text-violet-500 font-bold hover:underline" onClick={() => updateSection(section.id, { items: [...section.items, { label: 'Nuevo', value: '' }] })}>+ Añadir Fila</button>
+                  </div>
+                )}
+
+                {section.type === 'list' && (
+                  <div className="space-y-2">
+                    {section.items.map((item, i) => (
+                      <input key={i} className="w-full bg-slate-800 p-1 text-[10px] rounded mb-1" value={item} onChange={(e) => {
+                        const newItems = [...section.items]; newItems[i] = e.target.value; updateSection(section.id, { items: newItems });
+                      }} />
+                    ))}
+                    <button className="text-[9px] text-violet-500 font-bold hover:underline" onClick={() => updateSection(section.id, { items: [...section.items, 'Nuevo ítem'] })}>+ Añadir Ítem</button>
+                  </div>
+                )}
+
+                {section.type === 'image' && (
+                  <div className="space-y-2">
+                    <input className="w-full bg-slate-800 p-1 text-[10px] rounded" placeholder="URL Imagen" value={section.url} onChange={(e) => updateSection(section.id, { url: e.target.value })} />
+                    <input className="w-full bg-slate-800 p-1 text-[10px] rounded" placeholder="Pie de foto" value={section.caption} onChange={(e) => updateSection(section.id, { caption: e.target.value })} />
+                    <input className="w-full bg-slate-800 p-1 text-[10px] rounded italic" placeholder="Referencia" value={section.ref} onChange={(e) => updateSection(section.id, { ref: e.target.value })} />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <button onClick={() => window.print()} className="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-violet-900/40 flex items-center justify-center gap-3 transition-all transform hover:-translate-y-1 active:scale-95">
+            <Download size={20} /> GENERAR REPORTE PDF
+          </button>
+        </section>
+      </div>
+
+      {/* ÁREA DE PREVISUALIZACIÓN */}
+      <div className="flex-1 bg-[#0f111a] p-4 md:p-12 overflow-y-auto flex justify-center items-start scrollbar-hide">
+        <div id="pdf-content" className="bg-white text-slate-800 shadow-[0_0_50px_rgba(0,0,0,0.5)] w-[210mm] min-h-[297mm] relative overflow-hidden print:m-0 print:shadow-none print:w-full">
+          
+          <style>{`
+            @media print {
+              body * { visibility: hidden; }
+              #pdf-content, #pdf-content * { visibility: visible; }
+              #pdf-content { position: absolute; left: 0; top: 0; }
+              @page { margin: 0; size: A4; }
+              .page-break { page-break-after: always; }
+            }
+            .header-gradient { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%); }
+            .geometric-triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+            .clip-header { clip-path: polygon(0 0, 100% 0, 100% 88%, 0% 100%); }
+          `}</style>
+
+          {/* RENDER PORTADA COMPLETA */}
+          {coverType === 'full' && (
+            <section className="h-[297mm] relative flex flex-col justify-between p-20 overflow-hidden bg-slate-50 page-break">
+              <div className="absolute inset-0 header-gradient clip-header h-[75%] z-0" />
+              
+              {/* Figuras Abstractas */}
+              <div className="absolute top-20 right-[-5%] w-80 h-80 bg-violet-400/20 geometric-triangle rotate-12" />
+              <div className="absolute bottom-40 left-[-10%] w-96 h-96 bg-fuchsia-400/10 geometric-triangle rotate-[160deg]" />
+              
+              <div className="relative z-10 text-white mt-24">
+                <div className="w-20 h-2 bg-fuchsia-500 mb-8 rounded-full" />
+                <h1 className="text-7xl font-black leading-[1.1] mb-6 tracking-tight uppercase drop-shadow-2xl">
+                  {docData.title}
+                </h1>
+                <p className="text-2xl text-violet-200 font-light max-w-2xl border-l-4 border-violet-500/50 pl-6 py-2">
+                  {docData.subtitle}
+                </p>
+              </div>
+
+              <div className="relative z-10 flex justify-between items-end border-t border-slate-200 pt-10 text-slate-500">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-violet-700 mb-2">Preparado por</p>
+                  <p className="text-xl font-bold text-slate-900">{docData.author}</p>
+                  <p className="text-sm opacity-70">{docData.email}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-violet-700 mb-2">Fecha de Emisión</p>
+                  <p className="text-xl font-bold text-slate-900">{docData.date}</p>
+                  <p className="text-sm opacity-70">ID: {Math.floor(Math.random()*10000)}</p>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* CUERPO DEL DOCUMENTO */}
+          <main className={`p-20 relative min-h-[297mm] bg-white`}>
+            
+            {/* Cabecera Rápida */}
+            {coverType === 'rapid' && (
+              <div className="mb-20 relative">
+                <div className="absolute -top-20 -left-20 -right-20 h-64 header-gradient clip-header z-0" />
+                <div className="relative z-10 text-white flex justify-between items-start pt-6">
+                  <div className="max-w-[75%]">
+                    <h1 className="text-4xl font-black uppercase tracking-tight leading-none mb-2">{docData.title}</h1>
+                    <p className="text-violet-200 text-sm font-medium">{docData.subtitle}</p>
+                  </div>
+                  <div className="text-right flex flex-col items-end">
+                    <div className="bg-white/10 p-2 rounded-lg backdrop-blur-sm text-[9px] uppercase font-black tracking-widest">
+                       {docData.date}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* SECCIONES DINÁMICAS */}
+            <div className={`space-y-12 ${coverType === 'rapid' ? 'mt-32' : ''}`}>
+              {docData.sections.map((section) => (
+                <div key={section.id} className="group">
+                  {/* Título de Sección con Diseño */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-1.5 h-6 bg-gradient-to-b from-violet-600 to-fuchsia-600 rounded-full" />
+                    <h2 className="text-lg font-black uppercase tracking-widest text-slate-900">{section.title}</h2>
+                    <div className="h-[1px] flex-1 bg-slate-100" />
+                  </div>
+
+                  {/* Renderizado Condicional de Tipos */}
+                  {section.type === 'text' && (
+                    <p className="text-slate-600 leading-relaxed text-justify whitespace-pre-wrap pl-6 border-l-2 border-slate-50 italic">
+                      {section.content}
+                    </p>
+                  )}
+
+                  {section.type === 'grid' && (
+                    <div className="grid grid-cols-2 gap-x-12 gap-y-6 pl-6">
+                      {section.items.map((item, i) => (
+                        <div key={i} className="flex flex-col">
+                          <span className="text-[9px] font-black uppercase text-violet-500 tracking-tighter mb-1">{item.label}</span>
+                          <span className="text-slate-800 font-semibold border-b border-slate-50 pb-1">{item.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {section.type === 'list' && (
+                    <ul className="space-y-3 pl-10">
+                      {section.items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3 text-slate-600">
+                          <div className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-2 shrink-0 shadow-[0_0_5px_#a78bfa]" />
+                          <span className="text-sm font-medium">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.type === 'image' && (
+                    <div className="pl-6 space-y-4">
+                      <div className="relative group overflow-hidden rounded-2xl border-4 border-slate-50 shadow-lg">
+                        <img 
+                          src={section.url || 'https://via.placeholder.com/800x400?text=Inserte+URL+de+Imagen'} 
+                          className="w-full object-cover max-h-[350px]"
+                          alt={section.caption}
+                          onError={(e) => { e.target.src = 'https://via.placeholder.com/800x400?text=Error+al+cargar+imagen'; }}
+                        />
+                      </div>
+                      <div className="flex justify-between items-center px-2">
+                         <p className="text-xs text-slate-500 font-medium italic">
+                            {section.caption || 'Sin descripción'}
+                         </p>
+                         <div className="flex items-center gap-1.5 text-[9px] font-black uppercase text-violet-400 bg-violet-50 px-3 py-1 rounded-full">
+                           <LinkIcon size={10} /> {section.ref || 'SIN REF'}
+                         </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Pie de Página */}
+            <div className="absolute bottom-10 left-20 right-20 flex justify-between items-center text-[9px] text-slate-300 uppercase tracking-[0.4em] font-black border-t border-slate-50 pt-8">
+              <span>{docData.title}</span>
+              <div className="flex items-center gap-4 text-violet-300">
+                <span>Pág. 01</span>
+                <span className="w-1.5 h-1.5 bg-violet-200 rounded-full" />
+                <span>Doc-ID {Math.floor(Math.random()*99999)}</span>
+              </div>
+            </div>
+
+          </main>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
