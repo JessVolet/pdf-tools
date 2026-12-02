@@ -1,7 +1,7 @@
 import React from 'react';
 import { TableComponent } from '../../types';
 import { useDocumentStore } from '../../store/documentStore';
-import { Plus, X, GripVertical } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 
 interface Props {
     id: string;

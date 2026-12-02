@@ -116,7 +116,8 @@ export const previewPDF = async (
     };
 
     try {
-        const pdfBlob = await html2pdf().set(pdfOptions).from(wrapper).outputPdf('blob');
+        const pdfResult = await html2pdf().set(pdfOptions).from(wrapper).outputPdf('blob');
+        const pdfBlob = pdfResult instanceof Blob ? pdfResult : new Blob([pdfResult as BlobPart]);
         const url = URL.createObjectURL(pdfBlob);
         window.open(url, '_blank');
     } catch (error) {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDocumentStore } from '../../store/documentStore';
-import { presets, getPreset } from '../../presets/presets';
+import { presets } from '../../presets/presets';
 import { parseHTML, parseCoverHTML } from '../../utils/htmlParser';
 import {
     Palette,
@@ -61,8 +61,6 @@ export const StylesPanel: React.FC = () => {
             setIsExporting(false);
         }
     };
-
-    const activePreset = getPreset(activePresetId);
 
     return (
         <div className="h-full flex flex-col bg-white">

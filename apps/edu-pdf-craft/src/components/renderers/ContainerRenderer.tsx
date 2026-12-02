@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container, Section } from '../../types';
+import { Container } from '../../types';
 import { useDocumentStore } from '../../store/documentStore';
 import { SectionRenderer } from './SectionRenderer';
 import { ChevronDown, ChevronRight, Eye, EyeOff } from 'lucide-react';
@@ -15,10 +15,6 @@ export const ContainerRenderer: React.FC<Props> = ({ id, component }) => {
 
     const toggleTitle = () => {
         updateSection(id, { showTitle: !component.showTitle });
-    };
-
-    const toggleText = () => {
-        updateSection(id, { showText: !component.showText });
     };
 
     const handleTitleChange = (e: React.FormEvent<HTMLElement>) => {

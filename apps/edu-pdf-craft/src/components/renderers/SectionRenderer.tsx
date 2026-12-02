@@ -15,7 +15,7 @@ interface Props {
     parentId?: string;
 }
 
-export const SectionRenderer: React.FC<Props> = ({ section, parentId }) => {
+export const SectionRenderer: React.FC<Props> = ({ section }) => {
     const deleteSection = useDocumentStore(s => s.deleteSection);
 
     const {

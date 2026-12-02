@@ -10,9 +10,8 @@ interface Props {
 export const TextRenderer: React.FC<Props> = ({ id, component }) => {
     const updateSection = useDocumentStore(s => s.updateSection);
 
-    const handleInput = (e: React.FormEvent<HTMLElement>) => {
-        const target = e.target as HTMLElement;
-        updateSection(id, { content: target.innerHTML });
+    const handleInput = (e: React.FocusEvent<Element>) => {
+        updateSection(id, { content: (e.currentTarget as HTMLElement).innerHTML });
     };
 
     const Tag = component.level ? (`h${component.level}` as keyof JSX.IntrinsicElements) : 'p';

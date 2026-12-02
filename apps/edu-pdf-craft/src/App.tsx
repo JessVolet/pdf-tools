@@ -1,7 +1,7 @@
 import { Inspector } from './components/LeftPanel/Inspector';
 import { Canvas } from './components/CenterPanel/Canvas';
 import { StylesPanel } from './components/RightPanel/StylesPanel';
-import { FileText, Github } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 function App() {
   return (
