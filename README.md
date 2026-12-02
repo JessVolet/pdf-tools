@@ -28,12 +28,14 @@ Check the selected app's `package.json` for the available scripts. Dependencies 
 
 The apps are prototypes at different stages. Features, export behavior, and installation steps can differ. Check each app's README and source before relying on it.
 
-## History
+## History and licensing
 
-This repository combines the histories of the three original repositories. Their former source repositories will link here for reference.
+This repository combines the histories of the three original repositories. Their prior commits remain in the Git history. The original repositories link here and are archived.
+
+The source repositories did not declare a license. This repository therefore does not grant reuse rights; check with the author before redistributing or adapting the code.
 
 ## En español
 
 Colección de herramientas web independientes para crear y dar estilo a documentos. Cada aplicación conserva su propia carpeta, dependencias y forma de ejecución.
 
-Son prototipos en etapas distintas, no una sola aplicación. Consulta el README de cada herramienta para conocer sus funciones y estado. Los repositorios originales enlazarán a este monorepo como nuevo punto de referencia.
+Son prototipos en etapas distintas, no una sola aplicación. Consulta el README de cada herramienta para conocer sus funciones y estado. Los repositorios originales se archivan aquí y sus historiales permanecen en Git. Ninguno declaró una licencia, así que este repositorio no concede derechos de reutilización. Los repositorios originales enlazarán a este monorepo como nuevo punto de referencia.
